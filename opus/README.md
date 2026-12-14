@@ -1,7 +1,7 @@
 # opus_parsing.py
-A script to cut down on the copy-pasting of OPUS processing for survey data. 
+A script to cut down on the copy-pasting of NGS OPUS processing for survey data by parsing email results and outputting a spreadsheet (csv) of tabular data. 
 ## Steps
-Upload data to OPUS as normal (remember you can zip files together to upload at once).
+Upload data to OPUS Static as normal (remember you can zip files together to upload at once).
 ### From Gmail 
 
  - Select all OPUS emails at once, click the three stacked dots in the menu bar, and select `Forward as attachment`. Email the attached to yourself.  
@@ -26,13 +26,13 @@ Date
 Filename
 Easting
 Northing
-Ortho_Hgt 
+Ortho_Hgt - orthometric height 
 CORS_used
+Antenna_Type
+Ant_Height
 RMS 
-Duration 
+Duration - as decimal hours 
 
-
-
-
-
-###### 25/11/27 Rd
+Lat
+Long
+EL_HGT - height above ellipsoid
