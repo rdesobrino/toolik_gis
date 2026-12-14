@@ -29,13 +29,15 @@ def prowl(wd_path):
         elif os.path.isdir(f) and fname.split("_")[-1] not in "KlAUPPK_PLANNING_IMAGERY_NDVI_IMAGES_PHOTOS_METASHAPE_PLANNING_METADATA_ARCGIS_PRO_ANALYST_NOTES_DOCS_ARCMAP" and not fname.endswith(".FILES") and "PLANNING_FILES" not in fname:
             prowl(wd_path+"/" + fname)
 
-search = [r'Z:\2025_Work\UAS_Processing', r'Z:\2024_Work\UAS_Processing', r'Z:\2023_Work\UAS_Processing', r"Z:\2022_Work\UAS_Flight_Processing", r'Z:\2021_Work\_UAS_Processing', r'Z:\Toolik\Project_UAS']
+search = [r'Z:\2026_Work\UAS_Processing', r'Z:\2025_Work\UAS_Processing', r'Z:\2024_Work\UAS_Processing', r'Z:\2023_Work\UAS_Processing', r"Z:\2022_Work\UAS_Flight_Processing", r'Z:\2021_Work\_UAS_Processing', r'Z:\Toolik\Project_UAS']
+# search = [r'Z:\2021_Work\_UAS_Processing']
+
 for folder in search:
     print("Searching " + folder)
     prowl(folder)
 
 gdb = r"C:\Users\rcdesobrino\Desktop\repos\toolik_gis\qaqc\ArcGIS\qaqc_testing.gdb"
-x7 = os.path.join(gdb, "x7_fp_" + datetime.today().strftime('%Y%m%d'))
+x7 = os.path.join(gdb, "x7_fp_" + datetime.today().strftime('%Y%m%d'))               ## TODO is there a reason these are separate other than the different band values mess up the footprinting (important).
 ms = os.path.join(gdb, "micasense_fp_" + datetime.today().strftime('%Y%m%d'))
 
 try:   ### I think the only benefit of this is printing the error message. delete??? but the error message is useful
@@ -58,6 +60,7 @@ try:   ### I think the only benefit of this is printing the error message. delet
     for dataset in datasets:
         d_list = list(datasets[dataset].values())
         print("Adding rasters to " + dataset)
+
         arcpy.management.AddRastersToMosaicDataset(
             in_mosaic_dataset=dataset,
             raster_type="Raster Dataset",
@@ -108,13 +111,23 @@ try:   ### I think the only benefit of this is printing the error message. delet
             drop_field="Tag;GroupName;ProductName",
             method="DELETE_FIELDS"
         )
-    print("Building Footprints...")  ## unfortunately this does NOT work for micasense
+
+    print("Building Footprints...")
     arcpy.management.BuildFootprints(
         in_mosaic_dataset=x7,
         where_clause="",
         reset_footprint="RADIOMETRY",
         min_data_value=1,
         max_data_value=254,
+        update_boundary="UPDATE_BOUNDARY",)
+
+    print("Building Footprints...")
+    arcpy.management.BuildFootprints(
+        in_mosaic_dataset=ms,
+        where_clause="",
+        reset_footprint="RADIOMETRY",
+        min_data_value=0,
+        max_data_value=1,
         update_boundary="UPDATE_BOUNDARY",)
 
 except arcpy.ExecuteError:
