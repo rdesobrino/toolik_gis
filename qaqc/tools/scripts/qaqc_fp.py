@@ -75,7 +75,7 @@ with arcpy.da.SearchCursor("DEMs", ['Filepath', 'Year']) as cursor:
 arcpy.AddMessage(input)
 for dir in fp:
     for file in os.listdir(dir):
-        if "DEM" in file and file.endswith(".tif") and file.upper() != os.path.basename(input).upper() and file not in dems:
+        if "DEM" in file.upper() and file.endswith(".tif") and file.upper() != os.path.basename(input).upper() and file not in dems:
             dems = ";".join([dems, os.path.join(dir, file)])
 
 arcpy.AddMessage(dems)
